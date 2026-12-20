@@ -1,0 +1,8 @@
+gradio>=6.0
+groq
+scipy
+statsmodels
+pandas
+matplotlib
+scikit-learn
+palmerpenguins

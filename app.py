@@ -206,4 +206,6 @@ with gr.Blocks(title="統計分析顧問") as demo:
         gr.Markdown(_md("ABOUT.md"))
 
 if __name__ == "__main__":
-    demo.queue().launch(css=CSS, theme=gr.themes.Soft(), share=bool(os.environ.get("COLAB_RELEASE_TAG")))
+    port = int(os.environ.get("PORT", 7860))   # Render 等主機會指定 PORT
+    demo.queue().launch(css=CSS, theme=gr.themes.Soft(), share=bool(os.environ.get("COLAB_RELEASE_TAG")),
+                        server_name="0.0.0.0" if os.environ.get("PORT") else None, server_port=port)
