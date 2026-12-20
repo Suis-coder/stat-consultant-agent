@@ -22,7 +22,7 @@ EXPLAIN_PROMPT = """你是統計顧問，請用繁體中文、給大學生看的
 
 
 class WebPipeline:
-    def __init__(self, df, kb, client=None, models=("qwen/qwen3.8-27b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"), log=None):
+    def __init__(self, df, kb, client=None, models=("openai/gpt-oss-20b", "qwen/qwen3.8-27b", "openai/gpt-oss-120b"), log=None):
         self.df, self.kb, self.client, self.models = df, kb, client, list(models)
         self.trace, self.seen_chunks, self.analyses, self.stratified = [], {}, [], []
         self.confounders, self.final, self.llm_used, self.r_code = None, None, None, []
@@ -156,6 +156,9 @@ class WebPipeline:
                                   {"role": "assistant", "content": txt},
                                   {"role": "user", "content": f"不可以用「{'、'.join(cz)}」，請改寫成「有關聯／有差異」。"}])
                 txt = txt2 or txt
+                if rules.causal_language(txt):
+                    txt = rules.soften_causal(txt)
+                    self._step("reject", "重寫後仍有因果用語，由程式直接改寫成關聯用語")
             self._step("final", f"產出報告（白話結論由 {self.llm_used} 撰寫）")
         else:
             txt = "（LLM 目前無法使用，以下為程式產生的結果摘要）\n\n" + _auto_summary(r, self.confounders)

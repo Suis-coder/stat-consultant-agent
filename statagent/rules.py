@@ -70,10 +70,17 @@ def bonferroni(pvals):
     k = len(pvals)
     return [{"p_raw": p, "p_bonf": min(1.0, p*k), "significant": p*k < engine.ALPHA} for p in pvals]
 
-CAUSAL = ["導致", "造成", "使得", "因此造成", "引起", "cause", "causes", "caused", "leads to", "因為.*所以"]
+CAUSAL = ["導致", "造成", "使得", "引起", "所致", "cause", "causes", "caused", "leads to"]
 def causal_language(text):
     return [w for w in CAUSAL if re.search(w, text, flags=re.I)]
 
 def citation_gaps(methods_used, citations):
     """R4：每個用到的方法，都要有至少一段課本出處。citations: {method: [chunk ids]}"""
     return [m for m in methods_used if not citations.get(m)]
+
+
+def soften_causal(text):
+    """LLM 重寫後仍有因果用語時，由程式直接改寫成關聯用語（最後一道保險）。"""
+    text = re.sub(r"由([^，。；、]{1,15}?)(造成|導致|引起|所致)", r"與\1有關", text)
+    text = re.sub(r"(導致|造成|引起)", "與…有關聯的", text)
+    return text.replace("所致", "有關")

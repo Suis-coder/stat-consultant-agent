@@ -7,7 +7,7 @@ from statagent import engine, cases, report, methods
 from statagent.pipeline import WebPipeline
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODELS = os.environ.get("GROQ_MODELS", "qwen/qwen3.8-27b,openai/gpt-oss-20b,openai/gpt-oss-120b").split(",")
+MODELS = os.environ.get("GROQ_MODELS", "openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b").split(",")
 _kb = None
 def kb():
     global _kb

@@ -196,6 +196,9 @@ class StatAgent:
             txt2 = _chat(self.client, self.model, base + [{"role": "assistant", "content": txt},
                          {"role": "user", "content": f"不可以用「{'、'.join(cz)}」，請改寫成「有關聯／有差異」，其他內容不變。"}]).choices[0].message.content
             txt = txt2 or txt
+            if rules.causal_language(txt):
+                txt = rules.soften_causal(txt)
+                self._step("reject", "重寫後仍有因果用語，由程式直接改寫成關聯用語")
         self.final["answer"] = txt
         plan = main["plan"] if main else {}
         self.r_code = [(engine.METHOD_INFO[m]["name"], methods.r_code(m, plan, self.stratified[0]["by"] if self.stratified else None))
