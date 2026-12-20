@@ -1,0 +1,464 @@
+score,rank,gender,language,age,cls_level,bty_avg,pic_outfit
+4.7,tenure track,female,english,36,upper,5.0,not formal
+4.1,tenure track,female,english,36,upper,5.0,not formal
+3.9,tenure track,female,english,36,upper,5.0,not formal
+4.8,tenure track,female,english,36,upper,5.0,not formal
+4.6,tenured,male,english,59,upper,3.0,not formal
+4.3,tenured,male,english,59,upper,3.0,not formal
+2.8,tenured,male,english,59,upper,3.0,not formal
+4.1,tenured,male,english,51,upper,3.333,not formal
+3.4,tenured,male,english,51,upper,3.333,not formal
+4.5,tenured,female,english,40,upper,3.167,not formal
+3.8,tenured,female,english,40,upper,3.167,not formal
+4.5,tenured,female,english,40,upper,3.167,not formal
+4.6,tenured,female,english,40,upper,3.167,not formal
+3.9,tenured,female,english,40,upper,3.167,not formal
+3.9,tenured,female,english,40,upper,3.167,not formal
+4.3,tenured,female,english,40,upper,3.167,not formal
+4.5,tenured,female,english,40,upper,3.167,not formal
+4.8,tenure track,female,english,31,upper,7.333,not formal
+4.6,tenure track,female,english,31,upper,7.333,not formal
+4.6,tenure track,female,english,31,upper,7.333,not formal
+4.9,tenure track,female,english,31,upper,7.333,not formal
+4.6,tenure track,female,english,31,upper,7.333,not formal
+4.5,tenure track,female,english,31,upper,7.333,not formal
+4.4,tenured,male,english,62,upper,5.5,formal
+4.6,tenured,male,english,62,upper,5.5,formal
+4.7,tenured,male,english,62,upper,5.5,formal
+4.5,tenured,male,english,62,upper,5.5,formal
+4.8,tenured,male,english,62,upper,5.5,formal
+4.9,tenured,male,english,62,upper,5.5,formal
+4.5,tenured,male,english,62,upper,5.5,formal
+4.4,tenure track,female,english,33,upper,4.167,not formal
+4.3,tenure track,female,english,33,upper,4.167,not formal
+4.1,tenure track,female,english,33,upper,4.167,not formal
+4.2,tenure track,female,english,33,upper,4.167,not formal
+3.5,tenure track,female,english,33,upper,4.167,not formal
+3.4,tenured,female,english,51,upper,4.0,not formal
+4.5,tenured,female,english,51,upper,4.0,not formal
+4.4,tenured,female,english,51,upper,4.0,not formal
+4.4,tenured,female,english,51,upper,4.0,not formal
+2.5,tenured,female,english,51,lower,4.0,not formal
+4.3,tenured,female,english,51,upper,4.0,not formal
+4.5,tenured,female,english,51,upper,4.0,not formal
+4.8,tenure track,female,english,33,upper,4.667,not formal
+4.8,tenure track,female,english,33,upper,4.667,not formal
+4.4,tenure track,female,english,33,upper,4.667,not formal
+4.7,tenure track,female,english,33,upper,4.667,not formal
+4.4,tenure track,female,english,33,upper,4.667,not formal
+4.7,tenure track,female,english,33,upper,4.667,not formal
+4.5,tenure track,female,english,33,upper,4.667,not formal
+4.0,teaching,male,english,47,upper,5.5,not formal
+4.3,teaching,male,english,47,upper,5.5,not formal
+4.4,teaching,male,english,47,upper,5.5,not formal
+4.5,teaching,male,english,47,upper,5.5,not formal
+5.0,teaching,male,english,47,lower,5.5,not formal
+4.9,teaching,male,english,47,lower,5.5,not formal
+4.6,teaching,male,english,47,upper,5.5,not formal
+5.0,teaching,male,english,47,lower,5.5,not formal
+4.7,teaching,male,english,47,upper,5.5,not formal
+5.0,teaching,male,english,47,lower,5.5,not formal
+3.6,tenure track,male,non-english,35,upper,4.833,not formal
+3.7,tenure track,male,non-english,35,upper,4.833,not formal
+4.3,tenure track,male,non-english,35,upper,4.833,not formal
+4.1,teaching,male,english,37,upper,4.333,not formal
+4.2,teaching,male,english,37,upper,4.333,not formal
+4.7,teaching,male,english,37,upper,4.333,not formal
+4.7,teaching,male,english,37,upper,4.333,not formal
+3.5,teaching,male,english,37,upper,4.333,not formal
+4.1,tenured,male,english,42,upper,4.833,not formal
+4.2,tenured,male,english,42,upper,4.833,not formal
+4.0,tenured,male,english,42,upper,4.833,not formal
+4.0,tenured,male,english,42,upper,4.833,not formal
+3.9,tenured,male,english,42,upper,4.833,not formal
+4.4,tenured,male,english,42,upper,4.833,not formal
+3.8,tenured,male,english,42,upper,4.833,not formal
+3.5,tenured,male,non-english,49,upper,4.0,not formal
+4.2,tenured,male,non-english,49,upper,4.0,not formal
+3.5,tenured,male,non-english,49,upper,4.0,not formal
+3.6,tenured,male,non-english,49,upper,4.0,not formal
+2.9,tenure track,female,english,37,upper,5.5,not formal
+3.3,tenure track,female,english,37,upper,5.5,not formal
+3.3,tenure track,female,english,37,upper,5.5,not formal
+3.2,tenure track,female,english,37,upper,5.5,not formal
+4.6,tenured,male,english,45,upper,4.167,not formal
+4.2,tenured,male,english,45,lower,4.167,not formal
+4.3,tenured,male,english,45,lower,4.167,not formal
+4.4,tenured,male,english,45,upper,4.167,not formal
+4.1,tenured,male,english,45,upper,4.167,not formal
+4.6,tenured,male,english,45,lower,4.167,not formal
+4.4,teaching,female,english,56,upper,2.5,not formal
+4.8,teaching,female,english,56,upper,2.5,not formal
+4.3,teaching,female,english,56,upper,2.5,not formal
+3.6,teaching,female,english,56,upper,2.5,not formal
+4.3,teaching,female,english,56,upper,2.5,not formal
+4.0,teaching,male,english,48,lower,4.333,not formal
+4.2,teaching,male,english,48,upper,4.333,not formal
+4.1,teaching,male,english,48,upper,4.333,not formal
+4.1,teaching,male,english,48,lower,4.333,not formal
+4.4,teaching,male,english,48,lower,4.333,not formal
+4.3,teaching,male,english,48,upper,4.333,not formal
+4.4,teaching,male,english,48,lower,4.333,not formal
+4.4,teaching,male,english,48,lower,4.333,not formal
+4.9,tenured,female,english,46,upper,4.333,not formal
+5.0,tenured,female,english,46,lower,4.333,not formal
+4.4,tenured,female,english,46,upper,4.333,not formal
+4.8,tenured,female,english,46,upper,4.333,not formal
+4.9,tenured,female,english,46,upper,4.333,not formal
+4.3,tenured,female,english,46,upper,4.333,not formal
+5.0,tenured,female,english,46,lower,4.333,not formal
+4.7,tenured,female,english,46,upper,4.333,not formal
+4.5,tenured,female,english,46,lower,4.333,not formal
+3.5,teaching,female,english,57,upper,4.333,not formal
+3.9,teaching,female,english,57,upper,4.333,not formal
+4.0,teaching,female,english,57,upper,4.333,not formal
+4.0,teaching,female,english,57,upper,4.333,not formal
+3.7,teaching,female,english,57,upper,4.333,not formal
+3.4,teaching,female,english,57,upper,4.333,not formal
+3.3,teaching,female,english,57,upper,4.333,not formal
+3.8,teaching,female,english,57,upper,4.333,not formal
+3.9,teaching,female,english,57,upper,4.333,not formal
+3.4,teaching,female,english,57,upper,4.333,not formal
+3.7,teaching,female,english,52,upper,4.833,not formal
+4.1,teaching,female,english,52,upper,4.833,not formal
+3.7,teaching,female,english,52,upper,4.833,not formal
+3.5,teaching,female,english,52,upper,4.833,not formal
+3.5,teaching,female,english,52,upper,4.833,not formal
+4.4,teaching,female,english,52,upper,4.833,not formal
+3.4,tenure track,female,non-english,29,upper,2.833,not formal
+4.3,tenured,male,english,62,upper,3.0,not formal
+3.7,tenured,male,english,62,lower,3.0,not formal
+4.7,tenured,male,english,62,upper,3.0,not formal
+3.9,tenured,male,english,62,lower,3.0,not formal
+3.6,tenured,male,english,62,lower,3.0,not formal
+4.5,tenured,male,english,64,upper,4.167,not formal
+4.5,tenured,male,english,64,upper,4.167,not formal
+4.8,tenured,male,english,64,upper,4.167,not formal
+4.8,tenured,male,english,64,upper,4.167,not formal
+4.7,tenured,male,english,64,upper,4.167,not formal
+4.5,tenured,male,english,64,upper,4.167,not formal
+4.3,tenured,male,english,64,upper,4.167,not formal
+4.8,tenure track,female,english,34,upper,7.833,not formal
+4.1,tenure track,female,english,34,upper,7.833,not formal
+4.4,tenured,male,english,58,upper,3.833,not formal
+4.3,tenured,male,english,58,upper,3.833,not formal
+3.6,tenured,male,english,58,lower,3.833,not formal
+4.5,tenured,male,english,58,upper,3.833,not formal
+4.3,tenured,male,english,58,lower,3.833,not formal
+4.4,tenured,male,non-english,52,upper,4.833,formal
+4.7,tenured,male,non-english,52,upper,4.833,formal
+4.8,tenured,male,non-english,52,upper,4.833,formal
+3.5,tenured,male,non-english,52,upper,4.833,formal
+3.8,tenured,male,non-english,52,upper,4.833,formal
+3.6,tenured,male,non-english,52,upper,4.833,formal
+4.2,tenured,male,non-english,52,upper,4.833,formal
+3.6,tenured,male,english,73,upper,3.0,formal
+4.4,tenured,male,english,73,upper,3.0,formal
+3.7,tenured,male,english,73,upper,3.0,formal
+4.3,tenured,male,english,73,upper,3.0,formal
+4.6,tenured,male,english,70,upper,3.0,formal
+4.6,tenured,male,english,70,upper,3.0,formal
+4.1,tenured,male,english,70,upper,3.0,formal
+3.6,tenured,male,english,70,upper,3.0,formal
+2.3,tenure track,female,english,41,upper,5.167,not formal
+4.3,teaching,male,english,63,upper,4.333,not formal
+4.4,teaching,male,english,63,upper,4.333,not formal
+3.6,teaching,male,english,63,upper,4.333,not formal
+4.4,teaching,male,english,63,upper,4.333,not formal
+3.9,teaching,male,english,63,upper,4.333,not formal
+3.8,teaching,male,english,63,upper,4.333,not formal
+3.4,teaching,male,english,63,upper,4.333,not formal
+4.9,tenured,male,english,47,upper,2.667,not formal
+4.1,tenured,male,english,47,upper,2.667,not formal
+3.2,tenured,male,english,47,upper,2.667,not formal
+4.2,tenured,male,english,39,lower,5.5,not formal
+3.9,tenured,male,english,39,lower,5.5,not formal
+4.9,tenured,male,english,39,upper,5.5,not formal
+4.7,tenured,male,english,39,upper,5.5,not formal
+4.4,tenured,male,english,39,upper,5.5,not formal
+4.2,tenure track,female,english,47,lower,4.333,not formal
+4.0,tenure track,female,english,47,upper,4.333,not formal
+4.4,tenure track,female,english,47,lower,4.333,not formal
+3.9,tenure track,female,english,47,lower,4.333,not formal
+4.4,tenure track,female,english,47,upper,4.333,not formal
+3.0,tenure track,female,english,47,lower,4.333,not formal
+3.5,tenure track,female,english,47,lower,4.333,not formal
+2.8,tenure track,female,english,47,lower,4.333,not formal
+4.6,tenure track,female,english,47,lower,4.333,not formal
+4.3,tenure track,female,english,47,lower,4.333,not formal
+3.4,tenure track,female,english,47,lower,4.333,not formal
+3.0,tenure track,female,english,47,lower,4.333,not formal
+4.2,tenure track,female,english,47,lower,4.333,not formal
+4.3,tenured,male,english,54,upper,2.333,formal
+4.1,tenured,male,english,54,upper,2.333,formal
+4.6,tenured,male,english,54,upper,2.333,formal
+3.9,tenured,female,english,44,upper,6.5,not formal
+3.5,tenured,female,english,44,upper,6.5,not formal
+4.0,tenured,female,english,44,upper,6.5,not formal
+4.0,tenured,female,english,44,upper,6.5,not formal
+3.9,tenured,male,english,47,upper,2.333,not formal
+3.3,tenured,male,english,47,upper,2.333,not formal
+4.0,tenured,male,english,47,upper,2.333,not formal
+3.8,tenured,male,english,47,upper,2.333,not formal
+4.2,tenured,male,english,47,upper,2.333,not formal
+4.0,tenured,male,english,47,upper,2.333,not formal
+3.8,tenured,male,english,47,upper,2.333,not formal
+3.3,tenured,male,english,47,upper,2.333,not formal
+4.1,tenured,male,english,62,upper,3.0,formal
+4.7,tenured,male,english,62,upper,3.0,formal
+4.4,tenured,male,english,62,upper,3.0,formal
+4.8,tenured,male,english,60,upper,3.667,not formal
+4.8,tenured,male,english,60,upper,3.667,not formal
+4.6,tenured,male,english,60,upper,3.667,not formal
+4.6,tenured,male,english,60,upper,3.667,not formal
+4.8,tenured,male,english,60,upper,3.667,not formal
+4.4,tenured,male,english,60,upper,3.667,not formal
+4.7,tenured,male,english,60,upper,3.667,not formal
+4.7,tenured,male,english,60,lower,3.667,not formal
+3.3,tenure track,male,english,37,upper,6.167,not formal
+4.4,tenure track,male,english,42,upper,4.0,not formal
+4.3,tenure track,male,english,42,upper,4.0,not formal
+4.9,tenure track,male,english,42,upper,4.0,not formal
+4.4,tenure track,male,english,42,upper,4.0,not formal
+4.7,tenure track,male,english,42,upper,4.0,not formal
+4.3,tenured,male,english,35,upper,4.833,not formal
+4.8,tenured,male,english,35,lower,4.833,not formal
+4.5,tenured,male,english,35,upper,4.833,not formal
+4.7,tenured,male,english,35,lower,4.833,not formal
+3.3,teaching,female,english,39,lower,8.167,not formal
+4.7,teaching,female,english,39,upper,8.167,not formal
+4.6,teaching,female,english,39,upper,8.167,not formal
+3.6,teaching,female,english,39,lower,8.167,not formal
+4.0,tenured,male,english,49,upper,6.5,formal
+4.1,tenured,male,english,49,upper,6.5,formal
+4.0,tenured,male,english,49,upper,6.5,formal
+4.5,tenured,male,english,61,lower,4.833,formal
+4.6,tenured,male,english,61,upper,4.833,formal
+4.8,tenured,male,english,61,lower,4.833,formal
+4.6,tenured,male,english,61,upper,4.833,formal
+4.9,tenure track,male,english,33,upper,7.0,formal
+3.1,tenure track,male,english,33,upper,7.0,formal
+3.7,tenure track,male,english,33,upper,7.0,formal
+3.7,tenured,female,english,58,upper,4.667,formal
+3.9,tenured,female,english,56,upper,3.833,formal
+3.9,tenured,female,english,56,upper,3.833,formal
+3.2,tenured,female,english,56,upper,3.833,formal
+4.4,teaching,female,english,50,lower,3.167,not formal
+4.2,teaching,female,english,50,lower,3.167,not formal
+4.7,teaching,female,english,50,lower,3.167,not formal
+3.9,teaching,female,english,50,upper,3.167,not formal
+3.6,teaching,female,english,50,upper,3.167,not formal
+3.4,teaching,female,english,50,upper,3.167,not formal
+4.4,teaching,female,english,50,upper,3.167,not formal
+4.4,tenured,male,english,52,upper,3.167,not formal
+4.1,tenured,male,english,52,upper,3.167,not formal
+3.6,tenured,male,english,52,upper,3.167,not formal
+3.5,tenured,male,english,52,upper,3.167,not formal
+4.1,tenured,male,english,52,upper,3.167,not formal
+3.8,tenured,male,english,52,upper,3.167,not formal
+4.0,tenured,male,english,52,upper,3.167,not formal
+4.8,tenured,male,english,52,upper,3.167,not formal
+4.2,tenured,male,english,52,upper,3.167,not formal
+4.6,tenured,male,english,52,upper,3.167,not formal
+4.3,tenured,male,english,52,upper,3.167,not formal
+4.8,tenured,male,english,52,upper,3.167,not formal
+3.8,tenured,male,english,52,upper,3.167,not formal
+4.5,tenure track,female,english,33,upper,5.833,not formal
+4.9,tenure track,female,english,33,upper,5.833,not formal
+4.9,tenure track,female,english,33,upper,5.833,not formal
+4.8,tenure track,female,english,33,upper,5.833,not formal
+4.7,tenure track,female,english,33,upper,5.833,not formal
+4.6,tenure track,female,english,33,upper,5.833,not formal
+4.3,tenured,male,english,57,upper,5.667,not formal
+4.4,tenured,male,english,57,upper,5.667,not formal
+4.5,tenured,male,english,57,upper,5.667,not formal
+4.2,tenured,male,english,57,upper,5.667,not formal
+4.8,tenured,female,english,38,upper,6.5,formal
+4.6,tenured,female,english,38,lower,6.5,formal
+4.9,tenured,female,english,38,upper,6.5,formal
+4.8,tenured,female,english,38,upper,6.5,formal
+4.8,tenured,female,english,38,upper,6.5,formal
+4.6,tenured,female,english,38,lower,6.5,formal
+4.7,tenured,female,english,38,upper,6.5,formal
+4.1,tenure track,female,english,34,lower,1.667,not formal
+3.8,tenure track,female,english,34,lower,1.667,not formal
+4.0,tenure track,female,english,34,lower,1.667,not formal
+4.1,tenure track,female,english,34,upper,1.667,not formal
+4.0,tenure track,female,english,34,upper,1.667,not formal
+4.1,tenure track,female,english,34,upper,1.667,not formal
+3.5,tenure track,male,english,34,upper,6.667,not formal
+4.1,tenure track,male,english,34,upper,6.667,not formal
+3.6,tenure track,male,english,34,lower,6.667,not formal
+4.0,tenure track,male,english,32,lower,3.667,formal
+3.9,tenure track,male,english,32,lower,3.667,formal
+3.8,tenure track,male,english,32,lower,3.667,formal
+4.4,tenure track,male,english,32,upper,3.833,formal
+4.7,tenure track,male,english,32,upper,3.833,formal
+3.8,tenured,female,english,42,lower,6.167,not formal
+4.1,tenured,female,english,42,upper,6.167,not formal
+4.1,tenured,female,english,43,lower,3.333,not formal
+4.7,tenured,female,english,43,upper,3.333,not formal
+4.3,tenured,female,english,43,lower,3.333,not formal
+4.4,tenured,female,english,43,lower,3.333,not formal
+4.5,tenured,female,english,43,lower,3.333,not formal
+3.1,tenured,female,english,43,lower,3.333,not formal
+3.7,tenured,female,english,43,lower,3.333,not formal
+4.5,tenured,female,english,43,upper,3.333,not formal
+3.0,tenured,female,english,43,lower,3.333,not formal
+4.6,tenured,female,english,43,upper,3.333,not formal
+3.7,tenure track,male,non-english,35,upper,3.667,not formal
+3.6,tenure track,male,non-english,35,lower,3.667,not formal
+3.2,tenured,female,english,62,upper,3.5,not formal
+3.3,tenured,female,english,62,upper,3.5,not formal
+2.9,tenured,female,english,62,upper,3.5,not formal
+4.2,tenured,male,english,42,upper,2.667,not formal
+4.5,tenured,male,english,39,upper,5.667,not formal
+3.8,tenured,female,english,52,upper,6.0,formal
+3.7,tenured,female,english,52,upper,6.0,formal
+3.7,tenured,female,english,52,upper,6.5,not formal
+4.0,tenured,female,english,52,upper,6.5,not formal
+3.7,tenured,female,english,52,upper,6.5,not formal
+4.5,teaching,female,english,52,upper,2.333,not formal
+3.8,teaching,female,english,52,upper,2.333,not formal
+3.9,teaching,female,english,52,upper,2.333,not formal
+4.6,teaching,female,english,52,upper,2.333,not formal
+4.5,teaching,female,english,52,upper,2.333,not formal
+4.2,teaching,female,english,52,upper,2.333,not formal
+4.0,teaching,female,english,52,upper,2.333,not formal
+3.8,tenured,male,english,64,upper,2.333,not formal
+3.5,tenured,male,english,64,upper,2.333,not formal
+2.7,tenured,male,english,64,upper,2.333,not formal
+4.0,tenured,male,english,64,upper,2.333,not formal
+4.6,tenured,male,english,64,upper,2.333,not formal
+3.9,tenured,male,english,64,upper,2.333,not formal
+4.5,tenured,male,english,50,upper,7.167,not formal
+3.7,tenured,male,english,50,upper,7.167,not formal
+2.4,tenured,male,english,60,upper,1.667,not formal
+3.1,tenured,male,english,60,upper,1.667,not formal
+2.5,tenured,male,english,60,upper,1.667,not formal
+3.0,tenured,female,english,51,upper,5.167,formal
+4.5,tenure track,male,english,43,lower,3.5,not formal
+4.8,tenure track,male,english,43,lower,3.5,not formal
+4.9,tenure track,male,english,43,lower,3.5,not formal
+4.5,tenure track,male,english,43,lower,3.5,not formal
+4.6,tenure track,male,english,43,lower,3.5,not formal
+4.5,tenure track,male,english,43,lower,3.5,not formal
+4.9,tenure track,male,english,43,lower,3.5,not formal
+4.4,tenure track,male,english,43,lower,3.5,not formal
+4.6,tenure track,male,english,43,lower,3.5,not formal
+4.6,teaching,male,english,50,lower,3.333,not formal
+5.0,teaching,male,english,50,lower,3.333,not formal
+4.9,teaching,male,english,50,lower,3.333,not formal
+4.6,teaching,male,english,50,lower,3.333,not formal
+4.8,teaching,male,english,50,lower,3.333,not formal
+4.9,teaching,male,english,50,lower,3.333,not formal
+4.9,teaching,male,english,50,lower,3.333,not formal
+4.9,teaching,male,english,50,lower,3.333,not formal
+5.0,teaching,male,english,50,lower,3.333,not formal
+4.5,teaching,male,english,50,lower,3.333,not formal
+3.5,tenured,male,english,52,upper,5.833,not formal
+3.8,tenured,male,english,52,upper,5.833,not formal
+3.9,tenured,male,english,52,upper,5.833,not formal
+3.9,tenured,male,english,52,upper,5.833,not formal
+4.2,tenured,male,english,52,upper,5.833,not formal
+4.1,tenured,male,english,52,upper,5.833,not formal
+4.8,tenured,male,english,51,lower,6.167,formal
+4.8,tenured,male,english,51,lower,6.167,formal
+4.8,tenured,male,english,51,lower,6.167,formal
+4.8,tenured,male,english,51,lower,6.167,formal
+4.9,tenured,male,english,51,lower,6.167,formal
+4.2,tenured,male,english,38,lower,3.333,not formal
+4.5,tenured,male,english,38,lower,3.333,not formal
+3.9,tenured,male,english,38,lower,3.333,not formal
+4.4,tenured,male,english,38,lower,3.333,not formal
+4.0,tenured,female,english,47,lower,5.167,formal
+3.6,tenured,female,english,47,lower,5.167,formal
+3.7,tenured,female,english,43,lower,4.167,formal
+2.7,tenured,female,english,43,lower,4.167,formal
+4.5,teaching,female,english,38,lower,2.5,not formal
+4.4,teaching,female,english,38,lower,2.5,not formal
+3.9,teaching,female,english,38,lower,2.5,not formal
+3.6,teaching,female,english,38,lower,2.5,not formal
+4.4,teaching,female,english,38,lower,2.5,not formal
+4.4,teaching,female,english,38,lower,2.5,not formal
+4.7,tenured,male,english,43,lower,4.333,formal
+4.5,tenured,male,english,43,lower,4.333,formal
+4.1,tenured,male,english,43,upper,4.333,formal
+3.7,tenured,male,english,43,upper,4.333,formal
+4.3,tenured,male,english,57,upper,3.0,not formal
+3.5,tenured,male,english,57,upper,3.0,not formal
+3.7,tenured,male,english,57,upper,3.0,not formal
+4.0,tenured,female,english,51,upper,6.333,not formal
+4.0,tenured,female,english,51,upper,6.333,not formal
+3.1,tenured,female,english,51,upper,6.333,not formal
+4.5,tenured,female,english,51,upper,6.333,not formal
+4.8,teaching,male,english,45,lower,3.333,not formal
+4.2,teaching,male,english,45,lower,3.333,not formal
+4.9,teaching,male,english,45,lower,3.333,not formal
+4.8,teaching,male,english,45,lower,3.333,not formal
+3.5,tenured,male,english,57,lower,2.833,not formal
+3.6,tenured,male,english,57,lower,2.833,not formal
+4.4,tenured,male,english,57,lower,2.833,not formal
+3.4,tenured,male,english,57,lower,2.833,not formal
+3.9,tenured,male,english,57,lower,2.833,not formal
+3.8,tenured,male,english,57,lower,2.833,not formal
+4.8,tenured,male,english,57,lower,2.833,not formal
+4.6,tenured,male,english,57,lower,2.833,not formal
+5.0,tenured,male,english,57,upper,2.833,not formal
+3.8,tenured,male,english,57,lower,2.833,not formal
+4.2,tenured,male,english,57,lower,2.833,not formal
+3.3,teaching,female,english,47,lower,6.667,not formal
+4.7,teaching,female,english,47,lower,6.667,not formal
+4.6,teaching,female,english,47,lower,6.667,not formal
+4.6,teaching,female,english,47,lower,6.667,not formal
+4.0,teaching,female,english,47,lower,6.667,not formal
+4.2,tenured,female,english,54,lower,6.833,not formal
+4.9,tenured,female,english,54,lower,6.833,not formal
+4.5,tenured,female,english,54,lower,6.833,not formal
+4.8,tenured,female,english,54,lower,6.833,not formal
+3.8,tenured,female,english,54,lower,6.833,not formal
+4.8,teaching,male,english,58,lower,7.833,not formal
+5.0,teaching,male,english,58,lower,7.833,not formal
+5.0,teaching,male,english,58,lower,7.833,not formal
+4.9,teaching,male,english,58,lower,7.833,not formal
+4.6,teaching,male,english,58,lower,7.833,not formal
+5.0,teaching,male,english,58,lower,7.833,not formal
+4.8,teaching,male,english,58,lower,7.833,not formal
+4.9,teaching,male,english,58,lower,7.833,not formal
+4.9,tenured,male,english,42,lower,7.833,not formal
+3.9,tenured,male,english,42,lower,7.833,not formal
+3.9,tenured,male,english,42,upper,7.833,not formal
+4.5,tenure track,male,english,33,lower,5.833,not formal
+4.5,tenure track,male,english,33,lower,5.833,not formal
+3.3,tenured,male,english,62,lower,2.0,not formal
+3.1,tenured,male,english,62,lower,2.0,not formal
+2.8,tenured,male,english,62,lower,2.0,not formal
+3.1,tenured,male,english,62,lower,2.0,not formal
+4.2,tenured,male,english,62,upper,2.0,not formal
+3.4,tenured,male,english,62,lower,2.0,not formal
+3.0,tenured,male,english,62,lower,2.0,not formal
+3.3,tenure track,female,english,35,lower,7.833,not formal
+3.6,tenure track,female,english,35,lower,7.833,not formal
+3.7,tenure track,female,english,35,lower,7.833,not formal
+3.6,tenured,male,english,61,lower,3.333,not formal
+4.3,tenured,male,english,61,lower,3.333,not formal
+4.1,tenured,female,english,52,lower,4.5,not formal
+4.9,tenured,female,english,52,lower,4.5,not formal
+4.8,tenured,female,english,52,lower,4.5,not formal
+3.7,tenure track,female,non-english,60,upper,4.333,formal
+3.9,tenure track,female,non-english,60,upper,4.333,formal
+4.5,tenure track,female,non-english,60,upper,4.333,formal
+3.6,tenure track,female,non-english,60,upper,4.333,formal
+4.4,tenure track,female,non-english,60,upper,4.333,formal
+3.4,tenure track,female,non-english,60,upper,4.333,formal
+4.4,tenure track,female,non-english,60,upper,4.333,formal
+4.5,tenure track,male,english,32,lower,6.833,not formal
+4.5,tenure track,male,english,32,lower,6.833,not formal
+4.5,tenure track,male,english,32,upper,6.833,not formal
+4.6,tenure track,male,english,32,lower,6.833,not formal
+4.1,tenure track,male,english,32,lower,6.833,not formal
+4.5,tenure track,male,english,32,upper,6.833,not formal
+3.5,tenure track,female,non-english,42,upper,5.333,not formal
+4.4,tenure track,female,non-english,42,upper,5.333,not formal
+4.4,tenure track,female,non-english,42,upper,5.333,not formal
+4.1,tenure track,female,non-english,42,lower,5.333,not formal

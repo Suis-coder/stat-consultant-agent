@@ -1,0 +1,9 @@
+gradio>=6.0
+groq
+sentence-transformers
+faiss-cpu
+scipy
+statsmodels
+pandas
+matplotlib
+palmerpenguins
