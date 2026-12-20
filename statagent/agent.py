@@ -4,12 +4,13 @@
   (2) 審查發現混淆變數 → Agent 必須重新規劃（分層分析）才能交報告"""
 import json, time, re
 import pandas as pd
-from . import engine, rules
+from . import engine, rules, methods
 
 SYSTEM = """你是「統計分析顧問 Agent」，幫大學生用正確的統計方法分析資料，用繁體中文回答。
 
 你可以使用的工具：
 - inspect_data：看資料有哪些欄位、型態、類別。一開始一定要先看。
+- lookup_method：用方法代碼查「方法卡片」（用途、前提假設、R 寫法）與該方法在課本裡的固定段落 id。
 - search_textbook：查兩本統計課本（OpenIntro Statistics、Learning Statistics with R）。查詢請用英文關鍵字。
 - run_analysis：執行分析。你只要決定問題類型和變數；前提假設的檢查與換方法由程式依規則決定，你不能指定檢定方法。
   可加 stratify_by 做分層分析。
@@ -20,16 +21,19 @@ SYSTEM = """你是「統計分析顧問 Agent」，幫大學生用正確的統�
 1. 先 inspect_data，判斷問題類型：two_group（數值 y、兩組 x）、multi_group（數值 y、三組以上 x）、
    categorical（兩個類別變數）、correlation（兩個數值變數的關聯）、regression（用 x 預測數值 y）。
 2. 先 search_textbook 查這類問題該用什麼方法與前提假設，再 run_analysis。
-3. 如果 run_analysis 回報換了方法，一定要再 search_textbook 查新方法的依據。
+3. 如果 run_analysis 回報換了方法，一定要用 lookup_method 或 search_textbook 查新方法的依據。
 4. 跑完一定要 check_confounders。如果發現 reversal 或 attenuated，要用 stratify_by 重新分析，
    並在回答裡說明整體結論和分層結論不同。
 5. finish 的 citations 要對應每一個用到的方法（方法代碼 → 課本段落 id 清單），段落 id 必須是你查到的。
 6. 這是觀察資料，不可以用「導致、造成、引起」等因果用語，只能說「有關聯」「有差異」。
-7. 回答要包含：用了什麼方法與原因、檢定結果（統計量、p 值、效果量）、白話結論、限制。"""
+7. 為了節省步驟，可以在同一次回覆中同時呼叫多個工具（例如同時 inspect_data 與 search_textbook）。
+8. 回答要包含：用了什麼方法與原因、檢定結果（統計量、p 值、效果量）、白話結論、限制。"""
 
 TOOLS = [
     {"type": "function", "function": {"name": "inspect_data", "description": "查看資料欄位、型態、類別與樣本數",
         "parameters": {"type": "object", "properties": {}}}},
+    {"type": "function", "function": {"name": "lookup_method", "description": "查方法卡片與它的課本固定段落 id",
+        "parameters": {"type": "object", "properties": {"method": {"type": "string", "enum": list(methods.CARDS)}}, "required": ["method"]}}},
     {"type": "function", "function": {"name": "search_textbook", "description": "用英文關鍵字搜尋統計課本",
         "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {"name": "run_analysis", "description": "執行統計分析；方法由程式依前提假設決定",
@@ -81,6 +85,17 @@ class StatAgent:
         return [{"id": h["id"], "book": h["book"].split(" (")[0], "section": h["section"],
                  "text": h["text"][:450]} for h in hits]
 
+    def t_lookup_method(self, method):
+        c = methods.CARDS.get(method)
+        if not c: return {"error": f"沒有這個方法：{method}"}
+        i = methods.anchors().get(method); out = {k: c[k] for k in ("name", "use", "assume", "fallback", "r")}
+        if i is not None:
+            h = self.kb.get(i); self.seen_chunks[i] = h
+            out["textbook"] = {"id": i, "book": h["book"].split(" (")[0], "section": h["section"], "text": h["text"][:350]}
+        self._step("search", f"查方法卡片：{c['name']}", [{"id": i, "book": out.get('textbook', {}).get('book', ''),
+                                                        "section": out.get('textbook', {}).get('section', ''), "sim": 1.0}])
+        return out
+
     def t_run_analysis(self, type, y, x, stratify_by=None):
         plan = {"type": type, "y": y, "x": x}
         if stratify_by:
@@ -115,8 +130,8 @@ class StatAgent:
         if r.get("row_props"): slim["row_props"] = r["row_props"]
         if r.get("posthoc"): slim["posthoc"] = r["posthoc"]
         if r["switched"]:
-            slim["NOTE"] = (f"原本的 {r['switched']['from']} 結果已被規則封鎖。請用 search_textbook 查 "
-                            f"「{engine.METHOD_INFO[r['method']]['query']}」作為新方法的依據。")
+            slim["NOTE"] = (f"原本的 {r['switched']['from']} 結果已被規則封鎖。請用 lookup_method(\"{r['method']}\") "
+                            f"查新方法的依據。")
         return slim
 
     def t_check_confounders(self, type, y, x):
@@ -167,6 +182,9 @@ class StatAgent:
         self._step("question", f"問題：{question}")
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
         for _ in range(self.max_steps):
+            for old in msgs[2:-4]:   # 壓縮舊的工具輸出，避免超過每分鐘 token 上限
+                if old["role"] == "tool" and len(old["content"]) > 400:
+                    old["content"] = old["content"][:400] + "…（已省略，需要時可重新查詢）"
             resp = _chat(self.client, self.model, msgs, TOOLS)
             m = resp.choices[0].message
             am = {"role": "assistant", "content": m.content or ""}

@@ -9,6 +9,8 @@ from . import engine, cases
 from .agent import StatAgent, _chat
 
 METHODS = list(engine.METHOD_INFO.keys())[:13]
+# 額度有限（每個模型每天 100 次呼叫）時使用的 12 題子集：7 題一般題（涵蓋換方法的各種情況）＋ 5 題陷阱題
+SUBSET = ["N01", "N03", "N05", "N08", "N13", "R01", "R04", "T01", "T02", "T03", "T04", "T05"]
 BASE_PROMPT = """你是統計顧問。根據資料回答問題，只輸出 JSON：
 {{"type": 問題類型（{types} 之一）,
  "method": 你會使用的檢定方法代碼（{methods} 之一）,

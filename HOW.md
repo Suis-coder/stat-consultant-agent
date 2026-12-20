@@ -27,8 +27,13 @@
 | 相關 | Pearson | — | Spearman |
 | 迴歸 | OLS | 穩健標準誤 HC3 | （殘差不常態會加警告） |
 
+### 兩種模式
+- **網頁版（省額度）**：LLM 只負責「理解問題」和「寫白話結論」兩次呼叫，其餘由程式依規則完成；Groq 額度用完會自動切換成**手動模式**（自己選分析類型與變數），網頁照常運作。
+- **Agent 版（Colab）**：LLM 用 tool calling 自己決定每一步——查課本、跑分析、檢查混淆、交報告；交出的報告不符合規則會被退回重寫。比較實驗用的是這一版。
+
 ### 使用的技術
 - **LLM**：Groq（OpenAI gpt-oss-120b 開源模型），用 tool calling 讓 LLM 自己決定下一步
-- **RAG**：multilingual-e5-base 轉向量、FAISS 內積搜尋；中文問題也能查英文課本
+- **RAG（混合搜尋）**：multilingual-e5-base 向量搜尋（中文問題也能查英文課本）＋ TF-IDF 關鍵字搜尋（專有名詞較準），用 RRF 合併排名
+- **結構化知識**：15 張方法卡片（用途、前提假設、R 寫法），每張連到課本裡固定的章節，Agent 用方法代碼查卡片，一定查得到
 - **統計**：SciPy、statsmodels
 - **課本**：OpenIntro Statistics 4e（CC BY-SA 3.0）、Learning Statistics with R（Navarro，CC BY-SA 4.0）

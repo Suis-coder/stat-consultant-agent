@@ -10,7 +10,7 @@ plt.rcParams["font.sans-serif"] = ["Noto Sans CJK TC", "Noto Sans CJK JP", "Micr
                                    "Arial Unicode MS", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-KIND = {"question": "問題", "inspect": "看資料", "search": "查課本", "check": "檢查假設", "switch": "換方法",
+KIND = {"question": "問題", "plan": "理解問題", "inspect": "看資料", "search": "查課本", "check": "檢查假設", "switch": "換方法",
         "analysis": "分析", "review": "審查", "review_fail": "審查不通過", "replan": "重新規劃",
         "reject": "退回", "final": "完成", "error": "錯誤"}
 
@@ -130,6 +130,9 @@ def build(agent, question, dataset_name="使用者上傳的資料"):
             cites += (f"<li><b>{html.escape(engine.METHOD_INFO.get(m, {}).get('name', m))}</b>：{html.escape(h['book'])}，"
                       f"{html.escape(h['section'])}　<a href='{h['url']}' target='_blank'>連結</a>"
                       f"<blockquote>{html.escape(h['text'][:420])}…</blockquote></li>")
+    rc = ""
+    for nm, code in getattr(a, "r_code", []) or []:
+        rc += f"<p><b>{html.escape(nm)}</b></p><pre>{html.escape(code)}</pre>"
     imgs = "".join(f"<figure><img src='data:image/png;base64,{b}'/><figcaption>{t}</figcaption></figure>" for t, b in figs)
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>統計分析報告</title>
 <style>
@@ -144,6 +147,7 @@ td,th{{border:1px solid #d0d5dd;padding:6px 8px;text-align:left}} th{{background
 ol.steps{{padding-left:20px;font-size:14px}} .tag{{display:inline-block;min-width:68px;font-size:12px;background:#1d2433;color:#fff;border-radius:4px;padding:0 6px;margin-right:8px;text-align:center}}
 .k-switch .tag,.k-review_fail .tag,.k-reject .tag{{background:#b42318}} .k-replan .tag{{background:#b54708}} .k-final .tag{{background:#067647}}
 figure{{margin:12px 0;text-align:center}} img{{max-width:640px;width:100%}} figcaption{{font-size:13px;color:#667085}}
+pre{{background:#1d2433;color:#e4e7ec;padding:10px 14px;border-radius:8px;font-size:13px;overflow:auto}}
 blockquote{{font-size:13px;color:#475467;border-left:3px solid #d0d5dd;margin:6px 0;padding-left:10px}}
 </style></head><body>
 <h1>統計分析報告</h1><div class="muted">{html.escape(dataset_name)}　·　{datetime.date.today()}　·　由統計分析顧問 Agent 產生</div>
@@ -151,6 +155,7 @@ blockquote{{font-size:13px;color:#475467;border-left:3px solid #d0d5dd;margin:6p
 <h2>結論</h2>{_md(fin['answer'])}
 <h2>分析結果</h2>{imgs}{res}
 <h2>規則審查：混淆變數</h2>{conf or '<p class="muted">未執行</p>'}
+<h2>在 R 裡怎麼寫</h2>{rc or '<p class="muted">—</p>'}
 <h2>Agent 的思考路徑</h2><ol class="steps">{steps}</ol>
 <h2>課本出處</h2><ul>{cites or '<li class="muted">無</li>'}</ul>
 <p class="muted">課本：OpenIntro Statistics 4e（CC BY-SA 3.0）、Learning Statistics with R（Navarro，CC BY-SA 4.0）。</p>
