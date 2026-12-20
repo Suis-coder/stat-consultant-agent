@@ -150,8 +150,9 @@ class StatAgent:
             self._step("review_fail", f"審查不通過：{msg}", f)
         else:
             self._step("review", f"審查通過：依 {', '.join(strata)} 分層，結論沒有反轉", f)
-        return [{"stratum": x["stratum"], "flag": x["flag"], "overall": x["overall"], "adjusted": x["adjusted"],
-                 "layers": [{k: l.get(k) for k in ("level", "n", "summary", "significant")} for l in x["layers"]]}
+        return [{"stratum": x["stratum"], "flag": x["flag"], "overall": x["overall"]["value"], "adjusted": x["adjusted"],
+                 "what": x["overall"]["what"],
+                 "layers": {l["level"]: [l["summary"]["value"], l["significant"]] for l in x["layers"] if "summary" in l}}
                 for x in f]
 
     def t_finish(self, answer, citations):
@@ -161,8 +162,8 @@ class StatAgent:
                       | ({"stratified"} if self.stratified else set()))
         if not used: problems.append("還沒有跑任何分析（run_analysis）。")
         gaps = rules.citation_gaps(used, citations)
-        if gaps: problems.append("規則 R4：這些方法沒有附課本出處：" + ", ".join(gaps) +
-                                 "。請先 search_textbook 再把段落 id 填進 citations。")
+        if gaps: problems.append("規則 R4：這些方法沒有附課本出處：" + ", ".join(gaps) + "。請用 " +
+                                 "、".join(f"lookup_method(\"{g}\")" for g in gaps) + " 取得可引用的段落 id，填進 citations。")
         fake = [i for v in citations.values() for i in v if i not in self.seen_chunks]
         if fake: problems.append(f"規則 R4：段落 id {fake} 不是你查到的段落，不能引用。")
         cz = rules.causal_language(answer)
@@ -182,10 +183,12 @@ class StatAgent:
         self._step("question", f"問題：{question}")
         msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
         for _ in range(self.max_steps):
-            for old in msgs[2:-4]:   # 壓縮舊的工具輸出，避免超過每分鐘 token 上限
-                if old["role"] == "tool" and len(old["content"]) > 400:
-                    old["content"] = old["content"][:400] + "…（已省略，需要時可重新查詢）"
-            resp = _chat(self.client, self.model, msgs, TOOLS)
+            _compress(msgs, keep=3, limit=300)   # 壓縮舊的工具輸出，避免超過每分鐘 token 上限
+            try:
+                resp = _chat(self.client, self.model, msgs, TOOLS)
+            except TooLarge:
+                _compress(msgs, keep=1, limit=120)
+                resp = _chat(self.client, self.model, msgs, TOOLS)
             m = resp.choices[0].message
             am = {"role": "assistant", "content": m.content or ""}
             if m.tool_calls:
@@ -209,8 +212,24 @@ class StatAgent:
         return None
 
 
+class TooLarge(Exception):
+    pass
+
+
+def _compress(msgs, keep=3, limit=300):
+    """只保留最近 keep 個工具輸出的全文，較舊的截短；助理訊息的長文字也截短。"""
+    tool_idx = [i for i, m in enumerate(msgs) if m["role"] == "tool"]
+    for i in tool_idx[:-keep] if keep else tool_idx:
+        if len(msgs[i]["content"]) > limit:
+            msgs[i]["content"] = msgs[i]["content"][:limit] + "…（已省略）"
+    for m in msgs[2:-2]:
+        if m["role"] == "assistant" and len(m.get("content") or "") > limit:
+            m["content"] = m["content"][:limit] + "…"
+
+
 def _chat(client, model, msgs, tools=None, retries=6, **kw):
     """呼叫 Groq；遇到速率限制（429）就等一下再試。"""
+    last = ""
     for i in range(retries):
         try:
             args = dict(model=model, messages=msgs, temperature=0, **kw)
@@ -218,7 +237,11 @@ def _chat(client, model, msgs, tools=None, retries=6, **kw):
             if tools: args.update(tools=tools, tool_choice="auto")
             return client.chat.completions.create(**args)
         except Exception as e:
-            s = str(e)
+            s = str(e); last = s
+            if "Request too large" in s or "413" in s or "reduce your message size" in s:
+                raise TooLarge(s)
+            if "per day" in s or "RPD" in s or "TPD" in s:
+                raise RuntimeError("今天的 Groq 額度已用完：" + s[:200])
             if "429" in s or "rate" in s.lower():
                 wait = 20
                 m = re.search(r"try again in ([\d.]+)m?([\d.]*)s", s)
@@ -228,4 +251,4 @@ def _chat(client, model, msgs, tools=None, retries=6, **kw):
                 msgs = msgs + [{"role": "user", "content": "剛才的工具呼叫格式錯誤，請重新呼叫，參數要是合法 JSON。"}]
                 continue
             raise
-    raise RuntimeError("LLM 呼叫失敗（多次重試仍失敗）")
+    raise RuntimeError("LLM 呼叫失敗（多次重試仍失敗）：" + last[:300])
