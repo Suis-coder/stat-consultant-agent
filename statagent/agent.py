@@ -15,7 +15,7 @@ SYSTEM = """你是「統計分析顧問 Agent」，幫大學生用正確的統�
 - run_analysis：執行分析。你只要決定問題類型和變數；前提假設的檢查與換方法由程式依規則決定，你不能指定檢定方法。
   可加 stratify_by 做分層分析。
 - check_confounders：用其他類別變數分層重跑，檢查辛普森悖論與混淆變數。
-- finish：交出最後的回答與出處。程式會審查，不通過會退回。
+- finish：交出出處（citations），表示分析完成。程式會審查，通過後再請你寫結論；不通過會退回。
 
 工作規則：
 1. 先 inspect_data，判斷問題類型：two_group（數值 y、兩組 x）、multi_group（數值 y、三組以上 x）、
@@ -27,7 +27,7 @@ SYSTEM = """你是「統計分析顧問 Agent」，幫大學生用正確的統�
 5. finish 的 citations 要對應每一個用到的方法（方法代碼 → 課本段落 id 清單），段落 id 必須是你查到的。
 6. 這是觀察資料，不可以用「導致、造成、引起」等因果用語，只能說「有關聯」「有差異」。
 7. 為了節省步驟，可以在同一次回覆中同時呼叫多個工具（例如同時 inspect_data 與 search_textbook）。
-8. 回答要包含：用了什麼方法與原因、檢定結果（統計量、p 值、效果量）、白話結論、限制。"""
+8. 不要在工具參數裡寫長篇結論；結論會在 finish 通過審查後另外請你寫。"""
 
 TOOLS = [
     {"type": "function", "function": {"name": "inspect_data", "description": "查看資料欄位、型態、類別與樣本數",
@@ -47,12 +47,11 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {
             "type": {"type": "string", "enum": engine.TYPES}, "y": {"type": "string"}, "x": {"type": "string"}},
             "required": ["type", "y", "x"]}}},
-    {"type": "function", "function": {"name": "finish", "description": "交出最終回答（Markdown）與出處",
+    {"type": "function", "function": {"name": "finish", "description": "分析完成，交出出處接受審查",
         "parameters": {"type": "object", "properties": {
-            "answer": {"type": "string"},
             "citations": {"type": "object", "description": "方法代碼 → 課本段落 id 清單，例如 {\"mann_whitney\": [812]}",
                           "additionalProperties": {"type": "array", "items": {"type": "integer"}}}},
-            "required": ["answer", "citations"]}}},
+            "required": ["citations"]}}},
 ]
 
 
@@ -155,7 +154,7 @@ class StatAgent:
                  "layers": {l["level"]: [l["summary"]["value"], l["significant"]] for l in x["layers"] if "summary" in l}}
                 for x in f]
 
-    def t_finish(self, answer, citations):
+    def t_finish(self, citations=None, answer=""):
         problems = []
         citations = {k: [int(i) for i in v] for k, v in (citations or {}).items()}
         used = sorted({m for a in self.analyses for m in a.get("methods_used", [a.get("method")])}
@@ -166,17 +165,39 @@ class StatAgent:
                                  "、".join(f"lookup_method(\"{g}\")" for g in gaps) + " 取得可引用的段落 id，填進 citations。")
         fake = [i for v in citations.values() for i in v if i not in self.seen_chunks]
         if fake: problems.append(f"規則 R4：段落 id {fake} 不是你查到的段落，不能引用。")
-        cz = rules.causal_language(answer)
-        if cz: problems.append(f"規則 R5：觀察資料不能用因果用語（{', '.join(cz)}），請改寫成「有關聯／有差異」。")
         if self.confounders is None: problems.append("規則 R2：還沒有 check_confounders。")
         elif any(x["flag"] for x in self.confounders) and not self.stratified:
             problems.append("規則 R2：審查發現混淆變數，必須用 run_analysis 的 stratify_by 重新分析後再交報告。")
         if problems:
             self._step("reject", "報告被規則退回：" + " ".join(problems))
             return {"accepted": False, "problems": problems}
-        self.final = {"answer": answer, "citations": citations, "methods_used": used}
-        self._step("final", "審查通過，產出報告")
+        self.final = {"answer": None, "citations": citations, "methods_used": used}
+        self._step("review", "出處與混淆檢查審查通過，開始撰寫結論")
         return {"accepted": True}
+
+    def _write_answer(self, msgs):
+        """審查通過後，另外請 LLM 用純文字寫結論（避免把長文塞進工具參數造成 JSON 錯誤）；
+        規則 R5：結論有因果用語就退回重寫一次。"""
+        main = next((r for r in self.analyses if "stratum" not in r), None)
+        facts = {"method": main and main["method_name"], "switched": main and main["switched"],
+                 "result": main and main["result"], "significant": main and main["significant"],
+                 "confounders": [{"stratum": x["stratum"], "flag": x["flag"], "overall": x["overall"], "adjusted": x["adjusted"]}
+                                 for x in (self.confounders or [])],
+                 "stratified": [{"by": st["by"], "layers": [{k: l.get(k) for k in ("level", "n", "significant")} for l in st["layers"]]}
+                                for st in self.stratified]}
+        base = [{"role": "system", "content": "你是統計顧問。"},
+                {"role": "user", "content": "問題：" + msgs[1]["content"] + "\n分析結果：" +
+                 json.dumps(facts, ensure_ascii=False, default=str) + "\n\n" + ANSWER_PROMPT}]
+        txt = _chat(self.client, self.model, base).choices[0].message.content or ""
+        cz = rules.causal_language(txt)
+        if cz:
+            self._step("reject", f"結論被規則退回：規則 R5，觀察資料不能用因果用語（{', '.join(cz)}）")
+            txt2 = _chat(self.client, self.model, base + [{"role": "assistant", "content": txt},
+                         {"role": "user", "content": f"不可以用「{'、'.join(cz)}」，請改寫成「有關聯／有差異」，其他內容不變。"}]).choices[0].message.content
+            txt = txt2 or txt
+        self.final["answer"] = txt
+        self._step("final", "審查通過，產出報告")
+        return self.final
 
     # ---------- 主迴圈 ----------
     def run(self, question):
@@ -189,6 +210,10 @@ class StatAgent:
             except TooLarge:
                 _compress(msgs, keep=1, limit=120)
                 resp = _chat(self.client, self.model, msgs, TOOLS)
+            except ToolFail:   # 模型產生的工具參數不是合法 JSON：提醒後重來（算一步）
+                self._step("error", "LLM 的工具呼叫格式錯誤，提醒後重試")
+                msgs.append({"role": "user", "content": "剛才的工具呼叫格式錯誤。請重新呼叫，參數要簡短、是合法 JSON。"})
+                continue
             m = resp.choices[0].message
             am = {"role": "assistant", "content": m.content or ""}
             if m.tool_calls:
@@ -207,12 +232,23 @@ class StatAgent:
                 except Exception as e:
                     out = {"error": f"{type(e).__name__}: {e}"}
                 msgs.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(out, ensure_ascii=False, default=str)[:6000]})
-                if name == "finish" and self.final: return self.final
+                if name == "finish" and self.final:
+                    return self._write_answer(msgs)
         self._step("error", "超過步數上限，未完成")
         return None
 
 
+ANSWER_PROMPT = """根據上面的分析結果，用繁體中文寫給大學生看的結論（Markdown，250 字內），直接輸出內容。
+必須包含：用了什麼方法與原因（換過方法要說明為什麼）、檢定結果（統計量、p 值、效果量）、白話結論、限制。
+如果分層審查發現辛普森悖論或混淆變數，要說明整體結論和分層結論不同，並以分層結論為準。
+這是觀察資料，不可以用「導致、造成、引起」等因果用語。只能用分析結果裡的數字。"""
+
+
 class TooLarge(Exception):
+    pass
+
+
+class ToolFail(Exception):
     pass
 
 
@@ -238,6 +274,8 @@ def _chat(client, model, msgs, tools=None, retries=6, **kw):
             return client.chat.completions.create(**args)
         except Exception as e:
             s = str(e); last = s
+            if "tool_use_failed" in s or "Failed to call a function" in s or "parse tool call" in s:
+                raise ToolFail(s)
             if "Request too large" in s or "413" in s or "reduce your message size" in s:
                 raise TooLarge(s)
             if "per day" in s or "RPD" in s or "TPD" in s:
@@ -247,8 +285,5 @@ def _chat(client, model, msgs, tools=None, retries=6, **kw):
                 m = re.search(r"try again in ([\d.]+)m?([\d.]*)s", s)
                 if m: wait = min(90, (float(m.group(1))*60 + float(m.group(2) or 0)) if m.group(2) else float(m.group(1))) + 2
                 time.sleep(wait); continue
-            if "tool_use_failed" in s or "Failed to call a function" in s:
-                msgs = msgs + [{"role": "user", "content": "剛才的工具呼叫格式錯誤，請重新呼叫，參數要是合法 JSON。"}]
-                continue
             raise
     raise RuntimeError("LLM 呼叫失敗（多次重試仍失敗）：" + last[:300])
