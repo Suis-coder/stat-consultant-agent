@@ -6,7 +6,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from . import engine
 
-plt.rcParams["font.sans-serif"] = ["Noto Sans CJK TC", "Noto Sans CJK JP", "Microsoft JhengHei", "PingFang TC",
+# Colab／HF Spaces：apt 裝好 Noto CJK 後，matplotlib 的字型快取不會自動更新，所以直接把字型檔加進去
+import glob as _glob
+from matplotlib import font_manager as _fm
+for _f in _glob.glob("/usr/share/fonts/**/NotoSansCJK*.tt[cf]", recursive=True) + _glob.glob("/usr/share/fonts/**/NotoSansTC*.[ot]tf", recursive=True):
+    try: _fm.fontManager.addfont(_f)
+    except Exception: pass
+plt.rcParams["font.sans-serif"] = ["Noto Sans CJK JP", "Noto Sans CJK TC", "Noto Sans CJK JP", "Microsoft JhengHei", "PingFang TC",
                                    "Arial Unicode MS", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
@@ -56,6 +62,8 @@ def figure(df, plan, stratify_by=None):
 def _md(s):
     """極簡 Markdown → HTML（粗體、清單、段落），避免額外套件。"""
     import re
+    s = re.sub(r"^\s*\**結論（Markdown）\**\s*$", "", s, flags=re.M)   # LLM 有時會多寫一個標題
+    s = re.sub(r"^\s*>\s?", "", s, flags=re.M)                          # 去掉引用符號
     s = html.escape(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     out, inlist = [], False

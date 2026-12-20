@@ -64,6 +64,7 @@ class StatAgent:
         self.confounders = None    # check_confounders 結果
         self.stratified = []       # 分層重跑的結果
         self.final = None
+        self.r_code = []
         self.log = log or (lambda step: None)
 
     # ---------- 紀錄 ----------
@@ -196,6 +197,9 @@ class StatAgent:
                          {"role": "user", "content": f"不可以用「{'、'.join(cz)}」，請改寫成「有關聯／有差異」，其他內容不變。"}]).choices[0].message.content
             txt = txt2 or txt
         self.final["answer"] = txt
+        plan = main["plan"] if main else {}
+        self.r_code = [(engine.METHOD_INFO[m]["name"], methods.r_code(m, plan, self.stratified[0]["by"] if self.stratified else None))
+                       for m in self.final["methods_used"]]
         self._step("final", "審查通過，產出報告")
         return self.final
 
@@ -238,7 +242,8 @@ class StatAgent:
         return None
 
 
-ANSWER_PROMPT = """根據上面的分析結果，用繁體中文寫給大學生看的結論（Markdown，250 字內），直接輸出內容。
+ANSWER_PROMPT = """根據上面的分析結果，用繁體中文寫給大學生看的結論（250 字內），直接輸出內容。
+格式：用四個粗體小標「**方法**」「**結果**」「**白話結論**」「**限制**」各接一段文字；不要加大標題、不要用引用符號 >。
 必須包含：用了什麼方法與原因（換過方法要說明為什麼）、檢定結果（統計量、p 值、效果量）、白話結論、限制。
 如果分層審查發現辛普森悖論或混淆變數，要說明整體結論和分層結論不同，並以分層結論為準。
 這是觀察資料，不可以用「導致、造成、引起」等因果用語。只能用分析結果裡的數字。"""
