@@ -104,6 +104,8 @@ def run_all(client, model, kb, out_path="eval_results.json", versions=("V1", "V2
 
 def summary(res):
     rows = [r for r in res.values() if "error" not in r]
+    done = {i for i in {r["id"] for r in rows} if sum(1 for r in rows if r["id"] == i) == 3}
+    rows = [r for r in rows if r["id"] in done]   # 只統計三個版本都跑完的題目，比較才公平
     df = pd.DataFrame([{"版本": r["version"], "題型": "陷阱題" if r["gt"]["trap"] else "一般題",
                         "方法正確": r["method_ok"], "結論正確": r["conclusion_ok"]} for r in rows])
     if df.empty: return df

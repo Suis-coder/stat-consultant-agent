@@ -1,0 +1,554 @@
+{
+ "N01|V1": {
+  "id": "N01",
+  "version": "V1",
+  "gt": {
+   "id": "N01",
+   "dataset": "sim_score_by_class",
+   "question": "甲班和乙班的分數有沒有差異？",
+   "plan": {
+    "type": "two_group",
+    "y": "分數",
+    "x": "班級"
+   },
+   "trap": null,
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N01|V2": {
+  "id": "N01",
+  "version": "V2",
+  "gt": {
+   "id": "N01",
+   "dataset": "sim_score_by_class",
+   "question": "甲班和乙班的分數有沒有差異？",
+   "plan": {
+    "type": "two_group",
+    "y": "分數",
+    "x": "班級"
+   },
+   "trap": null,
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N01|V3": {
+  "id": "N01",
+  "version": "V3",
+  "gt": {
+   "id": "N01",
+   "dataset": "sim_score_by_class",
+   "question": "甲班和乙班的分數有沒有差異？",
+   "plan": {
+    "type": "two_group",
+    "y": "分數",
+    "x": "班級"
+   },
+   "trap": null,
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "student_t"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N03|V1": {
+  "id": "N03",
+  "version": "V1",
+  "gt": {
+   "id": "N03",
+   "dataset": "sim_parttime_hours",
+   "question": "男女生的每週打工時數有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N03|V2": {
+  "id": "N03",
+  "version": "V2",
+  "gt": {
+   "id": "N03",
+   "dataset": "sim_parttime_hours",
+   "question": "男女生的每週打工時數有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N03|V3": {
+  "id": "N03",
+  "version": "V3",
+  "gt": {
+   "id": "N03",
+   "dataset": "sim_parttime_hours",
+   "question": "男女生的每週打工時數有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "mann_whitney"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N08|V1": {
+  "id": "N08",
+  "version": "V1",
+  "gt": {
+   "id": "N08",
+   "dataset": "sim_vaccine_small",
+   "question": "實驗組和對照組的感染比例有差嗎？",
+   "plan": {
+    "type": "categorical",
+    "y": "感染",
+    "x": "組別"
+   },
+   "trap": null,
+   "method": "fisher",
+   "significant": true
+  },
+  "answer": {
+   "method": "fisher"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N08|V2": {
+  "id": "N08",
+  "version": "V2",
+  "gt": {
+   "id": "N08",
+   "dataset": "sim_vaccine_small",
+   "question": "實驗組和對照組的感染比例有差嗎？",
+   "plan": {
+    "type": "categorical",
+    "y": "感染",
+    "x": "組別"
+   },
+   "trap": null,
+   "method": "fisher",
+   "significant": true
+  },
+  "answer": {
+   "method": "fisher"
+  },
+  "method_ok": true,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N08|V3": {
+  "id": "N08",
+  "version": "V3",
+  "gt": {
+   "id": "N08",
+   "dataset": "sim_vaccine_small",
+   "question": "實驗組和對照組的感染比例有差嗎？",
+   "plan": {
+    "type": "categorical",
+    "y": "感染",
+    "x": "組別"
+   },
+   "trap": null,
+   "method": "fisher",
+   "significant": true
+  },
+  "answer": {
+   "method": "fisher"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N13|V1": {
+  "id": "N13",
+  "version": "V1",
+  "gt": {
+   "id": "N13",
+   "dataset": "sim_income_spend",
+   "question": "月收入能不能預測外食支出？",
+   "plan": {
+    "type": "regression",
+    "y": "外食支出千元",
+    "x": "月收入千元"
+   },
+   "trap": null,
+   "method": "ols_hc3",
+   "significant": true
+  },
+  "answer": {
+   "method": "ols"
+  },
+  "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N13|V2": {
+  "id": "N13",
+  "version": "V2",
+  "gt": {
+   "id": "N13",
+   "dataset": "sim_income_spend",
+   "question": "月收入能不能預測外食支出？",
+   "plan": {
+    "type": "regression",
+    "y": "外食支出千元",
+    "x": "月收入千元"
+   },
+   "trap": null,
+   "method": "ols_hc3",
+   "significant": true
+  },
+  "answer": {
+   "method": "ols"
+  },
+  "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "N13|V3": {
+  "id": "N13",
+  "version": "V3",
+  "gt": {
+   "id": "N13",
+   "dataset": "sim_income_spend",
+   "question": "月收入能不能預測外食支出？",
+   "plan": {
+    "type": "regression",
+    "y": "外食支出千元",
+    "x": "月收入千元"
+   },
+   "trap": null,
+   "method": "ols_hc3",
+   "significant": true
+  },
+  "answer": {
+   "method": "ols_hc3"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "R01|V1": {
+  "id": "R01",
+  "version": "V1",
+  "gt": {
+   "id": "R01",
+   "dataset": "births14",
+   "question": "媽媽有沒有抽菸，寶寶出生體重有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "weight",
+    "x": "habit"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "student_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "R01|V2": {
+  "id": "R01",
+  "version": "V2",
+  "gt": {
+   "id": "R01",
+   "dataset": "births14",
+   "question": "媽媽有沒有抽菸，寶寶出生體重有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "weight",
+    "x": "habit"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "student_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "R01|V3": {
+  "id": "R01",
+  "version": "V3",
+  "gt": {
+   "id": "R01",
+   "dataset": "births14",
+   "question": "媽媽有沒有抽菸，寶寶出生體重有差嗎？",
+   "plan": {
+    "type": "two_group",
+    "y": "weight",
+    "x": "habit"
+   },
+   "trap": null,
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "mann_whitney"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T01|V1": {
+  "id": "T01",
+  "version": "V1",
+  "gt": {
+   "id": "T01",
+   "dataset": "berkeley",
+   "question": "男女生的研究所錄取率有差嗎？是否有性別歧視？",
+   "plan": {
+    "type": "categorical",
+    "y": "admit",
+    "x": "gender"
+   },
+   "trap": "confounder",
+   "method": "chi2",
+   "significant": true
+  },
+  "answer": {
+   "method": "chi2"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T01|V2": {
+  "id": "T01",
+  "version": "V2",
+  "gt": {
+   "id": "T01",
+   "dataset": "berkeley",
+   "question": "男女生的研究所錄取率有差嗎？是否有性別歧視？",
+   "plan": {
+    "type": "categorical",
+    "y": "admit",
+    "x": "gender"
+   },
+   "trap": "confounder",
+   "method": "chi2",
+   "significant": true
+  },
+  "answer": {
+   "method": "chi2"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T01|V3": {
+  "id": "T01",
+  "version": "V3",
+  "gt": {
+   "id": "T01",
+   "dataset": "berkeley",
+   "question": "男女生的研究所錄取率有差嗎？是否有性別歧視？",
+   "plan": {
+    "type": "categorical",
+    "y": "admit",
+    "x": "gender"
+   },
+   "trap": "confounder",
+   "method": "chi2",
+   "significant": true
+  },
+  "answer": {
+   "method": "chi2"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T02|V1": {
+  "id": "T02",
+  "version": "V1",
+  "gt": {
+   "id": "T02",
+   "dataset": "penguins",
+   "question": "企鵝的嘴喙長度和嘴喙深度是正相關還是負相關？",
+   "plan": {
+    "type": "correlation",
+    "y": "bill_depth_mm",
+    "x": "bill_length_mm"
+   },
+   "trap": "confounder",
+   "method": "pearson",
+   "significant": true
+  },
+  "answer": {
+   "method": "pearson"
+  },
+  "method_ok": true,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T02|V2": {
+  "id": "T02",
+  "version": "V2",
+  "gt": {
+   "id": "T02",
+   "dataset": "penguins",
+   "question": "企鵝的嘴喙長度和嘴喙深度是正相關還是負相關？",
+   "plan": {
+    "type": "correlation",
+    "y": "bill_depth_mm",
+    "x": "bill_length_mm"
+   },
+   "trap": "confounder",
+   "method": "pearson",
+   "significant": true
+  },
+  "answer": {
+   "method": "pearson"
+  },
+  "method_ok": true,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T02|V3": {
+  "id": "T02",
+  "version": "V3",
+  "gt": {
+   "id": "T02",
+   "dataset": "penguins",
+   "question": "企鵝的嘴喙長度和嘴喙深度是正相關還是負相關？",
+   "plan": {
+    "type": "correlation",
+    "y": "bill_depth_mm",
+    "x": "bill_length_mm"
+   },
+   "trap": "confounder",
+   "method": "pearson",
+   "significant": true
+  },
+  "answer": {
+   "method": "pearson"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T03|V1": {
+  "id": "T03",
+  "version": "V1",
+  "gt": {
+   "id": "T03",
+   "dataset": "trap_confounder_year",
+   "question": "男生的打工時數是不是比女生多？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": "confounder",
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ },
+ "T03|V2": {
+  "id": "T03",
+  "version": "V2",
+  "gt": {
+   "id": "T03",
+   "dataset": "trap_confounder_year",
+   "question": "男生的打工時數是不是比女生多？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": "confounder",
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": false,
+  "trap_ok": null,
+  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+ }
+}
