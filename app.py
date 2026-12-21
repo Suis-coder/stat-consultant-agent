@@ -196,7 +196,7 @@ with gr.Blocks(title="統計分析顧問") as demo:
         gr.HTML("<div class='cards'>" + "".join(card_html(k) for k in methods.CARDS) + "</div>")
     with gr.Tab("📊 測試結果"):
         gr.Markdown("同一組題目比較三種版本：**V1 只用 LLM**、**V2 LLM＋RAG**、**V3 完整 Agent**（RAG＋假設檢查＋規則審查），模型皆為 gpt-oss-120b。"
-                    "受 Groq 免費額度（每天 100 次）限制，目前完成 7 題（5 題一般題＋2 題陷阱題）；正確率只統計三個版本都跑完的題目。")
+                    "共 10 題（5 題一般題＋5 題陷阱題），受 Groq 免費額度（每天 100 次）限制分兩天執行。")
         s1 = gr.Dataframe(label="各版本正確率", interactive=False)
         ch = gr.BarPlot(x="組別", y="正確率", color="版本", label="結論正確率（%）", y_lim=[0, 100])
         s2 = gr.Dataframe(label="逐題結果", interactive=False, max_height=420)

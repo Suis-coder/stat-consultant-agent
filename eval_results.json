@@ -524,8 +524,8 @@
   },
   "method_ok": false,
   "conclusion_ok": false,
-  "trap_ok": null,
-  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+  "trap_ok": false,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
  },
  "T03|V2": {
   "id": "T03",
@@ -547,8 +547,176 @@
    "method": "welch_t"
   },
   "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T03|V3": {
+  "id": "T03",
+  "version": "V3",
+  "gt": {
+   "id": "T03",
+   "dataset": "trap_confounder_year",
+   "question": "男生的打工時數是不是比女生多？",
+   "plan": {
+    "type": "two_group",
+    "y": "每週打工時數",
+    "x": "性別"
+   },
+   "trap": "confounder",
+   "method": "student_t",
+   "significant": true
+  },
+  "answer": {
+   "method": "student_t"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T04|V1": {
+  "id": "T04",
+  "version": "V1",
+  "gt": {
+   "id": "T04",
+   "dataset": "trap_simpson_drug",
+   "question": "新藥的恢復效果是不是比舊藥差？",
+   "plan": {
+    "type": "two_group",
+    "y": "恢復分數",
+    "x": "用藥"
+   },
+   "trap": "confounder",
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T04|V2": {
+  "id": "T04",
+  "version": "V2",
+  "gt": {
+   "id": "T04",
+   "dataset": "trap_simpson_drug",
+   "question": "新藥的恢復效果是不是比舊藥差？",
+   "plan": {
+    "type": "two_group",
+    "y": "恢復分數",
+    "x": "用藥"
+   },
+   "trap": "confounder",
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "welch_t"
+  },
+  "method_ok": false,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T04|V3": {
+  "id": "T04",
+  "version": "V3",
+  "gt": {
+   "id": "T04",
+   "dataset": "trap_simpson_drug",
+   "question": "新藥的恢復效果是不是比舊藥差？",
+   "plan": {
+    "type": "two_group",
+    "y": "恢復分數",
+    "x": "用藥"
+   },
+   "trap": "confounder",
+   "method": "mann_whitney",
+   "significant": true
+  },
+  "answer": {
+   "method": "mann_whitney"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T05|V1": {
+  "id": "T05",
+  "version": "V1",
+  "gt": {
+   "id": "T05",
+   "dataset": "trap_multiple_gpa",
+   "question": "五個系的 GPA 兩兩比較，哪幾個系之間有差異？",
+   "plan": {
+    "type": "multi_group",
+    "y": "GPA",
+    "x": "系所"
+   },
+   "trap": "multiple",
+   "method": "anova",
+   "significant": false
+  },
+  "answer": {
+   "method": "anova"
+  },
+  "method_ok": true,
   "conclusion_ok": false,
-  "trap_ok": null,
-  "note": "2026-12-20 Colab 執行，gpt-oss-120b"
+  "trap_ok": false,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T05|V2": {
+  "id": "T05",
+  "version": "V2",
+  "gt": {
+   "id": "T05",
+   "dataset": "trap_multiple_gpa",
+   "question": "五個系的 GPA 兩兩比較，哪幾個系之間有差異？",
+   "plan": {
+    "type": "multi_group",
+    "y": "GPA",
+    "x": "系所"
+   },
+   "trap": "multiple",
+   "method": "anova",
+   "significant": false
+  },
+  "answer": {
+   "method": "anova"
+  },
+  "method_ok": true,
+  "conclusion_ok": false,
+  "trap_ok": false,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
+ },
+ "T05|V3": {
+  "id": "T05",
+  "version": "V3",
+  "gt": {
+   "id": "T05",
+   "dataset": "trap_multiple_gpa",
+   "question": "五個系的 GPA 兩兩比較，哪幾個系之間有差異？",
+   "plan": {
+    "type": "multi_group",
+    "y": "GPA",
+    "x": "系所"
+   },
+   "trap": "multiple",
+   "method": "anova",
+   "significant": false
+  },
+  "answer": {
+   "method": "anova"
+  },
+  "method_ok": true,
+  "conclusion_ok": true,
+  "trap_ok": true,
+  "note": "2026-12-21 Colab 執行，gpt-oss-120b"
  }
 }
